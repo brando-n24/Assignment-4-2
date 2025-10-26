@@ -1,0 +1,30 @@
+# Get employee information
+employee_name = input("Enter employee's name: ")
+num_shifts = int(input("Enter number of shifts worked: "))
+num_transactions = int(input("Enter number of transactions: "))
+total_dollar_value = float(input("Enter total dollar value of transactions: $"))
+
+
+
+# Calculate productivity score
+if num_transactions > 0:
+    average_transaction = total_dollar_value / num_transactions
+    productivity_score = average_transaction / num_shifts
+else:
+    productivity_score = 0
+
+# Calculate bonus using nested if statements
+if productivity_score <= 30:
+    bonus = 50.00
+else:
+    if productivity_score <= 69:
+        bonus = 75.00
+    else:
+        if productivity_score <= 199:
+            bonus = 100.00
+        else:
+            bonus = 200.00
+
+# Display results
+print(f"\nEmployee Name: {employee_name}")
+print(f"Bonus: ${bonus:.2f}")
